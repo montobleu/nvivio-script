@@ -1,0 +1,7 @@
+homepage: "https://nvivio.com"
+documentation: "https://nvivio.com/docs/google-tag-manager"
+versions:
+  # sha: the commit in the public gallery repository that holds this template.tpl at its
+  # root. That repository does not exist yet; fill in its first commit when it does.
+  - sha: 0000000000000000000000000000000000000000
+    changeNotes: "First release: load Nvivio, custom events with properties, and Consent Mode for the cookie in cookie mode."

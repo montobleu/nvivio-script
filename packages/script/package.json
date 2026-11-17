@@ -1,0 +1,20 @@
+{
+  "name": "@nvivio/script",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Nvivio tracking script: cookieless web analytics in under 1 kB",
+  "license": "Apache-2.0",
+  "homepage": "https://nvivio.com",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test/script.test.mjs test/badge.test.mjs test/gtm.test.mjs test/health.test.mjs"
+  },
+  "devDependencies": {
+    "happy-dom": "21.0.4",
+    "terser": "5.51.2"
+  }
+}

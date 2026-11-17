@@ -1,0 +1,26 @@
+# Copied into dist/ by build.mjs and applied by Workers static assets.
+# /s.js is the stable install URL: a day of cache plus a week of stale-while-revalidate,
+# so releases reach every site within a day. Hashed copies never change.
+/s.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+/s.*.js
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+# The builds per site setting; sites load them through /js/<site-code>.js.
+/v/*
+  Cache-Control: public, max-age=600
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+# The objection box for a site's privacy page (src/optout.js).
+/optout.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+# The Nvivio badge (src/badge.js).
+/badge.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
