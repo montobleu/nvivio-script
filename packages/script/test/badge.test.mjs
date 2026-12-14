@@ -86,6 +86,23 @@ test('leaves the ring out with data-icon="off"', () => {
   assert.equal(a.textContent, BADGE_TEXT.nl);
 });
 
+test('marks the badge nofollow: the one it draws, the HTML link, and an HTML link from before that', () => {
+  // Drawn by the script: opens in a new tab, so noopener too.
+  const drawn = boot({ body: '<div id="nvivio-badge"></div>' });
+  assert.equal(drawn.document.getElementById('nvivio-badge-link').rel, 'nofollow noopener');
+  // The HTML link to copy has it in the code itself, so a crawler that runs no script sees it.
+  const html = badgeCode({ size: 'standard', theme: 'light', place: 'footer', lang: 'nl', icon: true }, 'www.bakkerij.be').html.split('\n')[0];
+  assert.match(html, /^<a href="https:\/\/nvivio\.com\/\?via=bakkerij\.be" rel="nofollow" data-nvivio-badge /);
+  assert.equal(boot({ body: html }).document.querySelector('a').rel, 'nofollow');
+  // A link copied before that gets it from the script, next to what it had; one that has it stays as it is.
+  const old = '<a data-nvivio-badge href="https://nvivio.com/?via=bakkerij.be">Nvivio</a>';
+  assert.equal(boot({ body: old }).document.querySelector('a').rel, 'nofollow');
+  assert.equal(boot({ body: old.replace('<a ', '<a rel="noopener" ') }).document.querySelector('a').rel, 'noopener nofollow');
+  assert.equal(boot({ body: old.replace('<a ', '<a rel="sponsored NoFollow" ') }).document.querySelector('a').rel, 'sponsored NoFollow');
+  // A link to somewhere else is not the badge, and is left alone.
+  assert.equal(boot({ body: '<a data-nvivio-badge href="https://elders.example/">x</a>' }).document.querySelector('a').rel, '');
+});
+
 test('only checks a plain HTML link, and only one that links to nvivio.com', () => {
   const html = badgeCode({ size: 'standard', theme: 'light', place: 'footer', lang: 'nl', icon: true }, 'www.bakkerij.be').html.split('\n')[0];
   const ok = boot({ body: html });

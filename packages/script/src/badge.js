@@ -113,7 +113,9 @@
     a.id = 'nvivio-badge-link';
     a.href = 'https://nvivio.com/?via=' + encodeURIComponent(name);
     a.target = '_blank';
-    a.rel = 'noopener';
+    // nofollow: the badge is a link a site places for something in return (more units, a
+    // discount, Community), so it must not pass ranking to nvivio.com (Google's link spam policy).
+    a.rel = 'nofollow noopener';
     if (icon) a.innerHTML = ring(size, theme);
     a.appendChild(document.createTextNode(T[lang] || T.en));
     a.setAttribute('style', css(size, theme, host ? 'footer' : 'corner', icon));
@@ -140,6 +142,8 @@
     if (a) {
       if (a.href.indexOf('https://nvivio.com/') === 0 && !a.hasAttribute('data-nvivio-checked')) {
         a.setAttribute('data-nvivio-checked', '');
+        // An HTML link copied before the code had rel="nofollow" gets it here, next to what it has.
+        if (!/(^|\s)nofollow(\s|$)/i.test(a.rel)) a.rel = (a.rel ? a.rel + ' ' : '') + 'nofollow';
         check(code, a);
       }
       return true;

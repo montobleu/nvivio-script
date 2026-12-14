@@ -135,7 +135,9 @@ export function badgeCode(style: BadgeStyle, host: string, site = '', ingest = '
   const line = (a: string) => `<script defer src="${ingest}/badge.js"${a}></script>`;
   const here = footer ? '<div id="nvivio-badge"></div>\n' : '';
   const css = badgeCss(style.size, style.theme, style.place, style.icon);
-  const link = `<a href="${esc(badgeLink(host))}" data-nvivio-badge style="${css}">${style.icon ? badgeIcon(style.size, style.theme) : ''}${esc(badgeText(style.lang))}</a>`;
+  // rel="nofollow": a site places the badge for something in return (more units, a discount,
+  // Community), so the link must not pass ranking to nvivio.com (Google's link spam policy).
+  const link = `<a href="${esc(badgeLink(host))}" rel="nofollow" data-nvivio-badge style="${css}">${style.icon ? badgeIcon(style.size, style.theme) : ''}${esc(badgeText(style.lang))}</a>`;
   return { script: `${here}${line(attrs)}`, html: `${link}\n${line(own)}` };
 }
 
